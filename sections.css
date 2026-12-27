@@ -34,10 +34,6 @@
 .photo:hover img{transform:scale(1.035);filter:saturate(.95)}
 .photo figcaption{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;text-shadow:0 2px 8px #000}
 .photo figcaption small{color:#ccc}
-.closing{min-height:75vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#e7e3dc;color:#101010}
-.closing .eyebrow{color:#777}
-.closing h2{font-size:clamp(70px,15vw,220px);letter-spacing:-.07em;line-height:.8;margin:35px 0;font-weight:500}
-.closing p:last-child{font-family:"Playfair Display",serif;font-style:italic;color:#777}
 .contact{background:#101010}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;margin-top:75px}
 .contact h2{font-size:clamp(58px,8vw,115px);line-height:.85;letter-spacing:-.06em;font-weight:400;margin:15px 0}
@@ -63,7 +59,5 @@ footer{padding:25px 8vw;border-top:1px solid #242424;background:#0b0b0b;color:#6
 .photo.wide{grid-column:auto}
 .contact-grid{grid-template-columns:1fr;margin-top:50px;gap:60px}
 footer{padding:25px 7vw;gap:15px;flex-wrap:wrap}
-.closing{min-height:60vh}
-.closing h2{font-size:22vw}
 }
 

@@ -39,6 +39,9 @@ function eye(){
 // Project a torus once into a depth buffer. Each frame advances its painted
 // pastry texture around the major axis while the light stays in world space.
 function halo(){
+ // Local file previews cannot sample pixels from a sibling image.
+ // The original painting already contains a static halo.
+ if(location.protocol==='file:' && img.src.startsWith('file:')) return ()=>{}
  const back=layer(364,25,290,180),g=layer(355,-10,310,222)
  const glow=back.createRadialGradient(506,120,15,506,120,131)
  glow.addColorStop(0,'#fffaad');glow.addColorStop(.5,'#ffbd50');glow.addColorStop(1,'#e99840')

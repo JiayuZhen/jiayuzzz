@@ -1,32 +1,22 @@
-@import url("./sections.css");
+@import url("./sections.css?v=5");
 @font-face{font-family:Playfair;src:url(normal.woff2);font-display:swap}
 @font-face{font-family:Playfair;src:url(italic.woff2);font-style:italic;font-display:swap}
-:root{--cream:#f2eade;--night:#0b0b0b;--silver:#aaa;--gutter-page:max(5%,(100% - 1500px)/2)}
+:root{--night:#0b0b0b;--silver:#aaa;--gutter-page:max(5%,(100% - 1500px)/2)}
 body{background:var(--night);color:#eee}
 h2{font-family:var(--font-body)}
-h2 em,.big span,.closing p:last-child{font-family:Playfair,serif}
+h2 em,.big span{font-family:Playfair,serif}
 .eyebrow,.section-label{font-size:11px;letter-spacing:.2em;color:var(--silver)}
-.painting{height:max(100svh,64vw);background:var(--night)}
-.painting::after{background:linear-gradient(var(--shade),transparent 15%,transparent 53%,#0b0b0b99 82%,var(--night))}
-.painting header{top:2%}
-.painting .caption{bottom:max(9%,11.8vw)}
-.painting output{position:fixed;bottom:4%;pointer-events:none}
-.bank{position:relative;pointer-events:none;margin-top:-12vw;height:25vw;overflow:clip}
-.bank img{width:106%;max-width:none;height:100%;margin-left:-3%;filter:brightness(.83)}
+
 .statement,.contact{padding:clamp(60px,8vw,140px) var(--gutter-page)}
 .statement{padding-top:clamp(48px,5vw,90px)}
 .big{font-size:clamp(36px,4.8vw,80px);line-height:1.13}
 .small{font-size:clamp(15px,1.25vw,19px);line-height:1.65;color:#bbb}
 .numbers{margin-inline:var(--gutter-page);grid-template-columns:1fr 1.35fr 1fr 1fr}
 .numbers span{color:var(--silver)}
-.council{position:relative;aspect-ratio:9/4;overflow:clip;background:linear-gradient(var(--night) 65%,var(--cream) 96%);margin-top:4vw}
-.council img{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent,black 21%,black 90%,transparent)}
+
 .council a{position:absolute;left:42%;top:64%;width:10%;height:15%;padding:0;border-radius:50%}
 .council a:hover{box-shadow:0 0 35px #ffbf6555}
-.closing{min-height:0;background:var(--cream);padding:2vw 0 9vw;margin-top:-1px}
-.closing h2{font-size:min(15vw,240px);font-weight:700;letter-spacing:-.075em;margin:0 0 3.5vw}
-.closing h2 span{opacity:.48}
-.closing p:last-child{font-size:clamp(15px,1.7vw,24px);color:#645e55}
+
 .contact h2{font-size:clamp(60px,8vw,132px)}
 .contact-grid{align-items:center}
 .contact-links a,.pending{font-size:clamp(16px,1.5vw,22px)}
@@ -45,11 +35,7 @@ dialog section{padding:60px 5%}
 .photo-head p,.work-card p{color:#bbb}
 .photo.tall img,.photo img{height:clamp(250px,36vw,500px)}
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-aspect-ratio:13/10){
- .painting{height:max(92svh,700px)}
- .painting .caption{bottom:12%}
- .painting h1{font-size:8vw}
-}
+
 @media(max-width:850px){
  .statement{display:block}
  .statement-copy{margin-top:35px}
@@ -60,23 +46,84 @@ dialog section{padding:60px 5%}
  .work-card,.work-card.featured{min-height:270px}
  .contact-grid{grid-template-columns:1fr;gap:25px}
  .contact h2{font-size:15vw}
- .bank{height:34vw;margin-top:-16vw}
+
  .big{margin-bottom:28px}
- .closing{padding:5vw 0 12vw}
- .closing h2{font-size:18vw;margin-bottom:5vw}
+
 }
-@media(max-aspect-ratio:4/5){
- .painting{height:clamp(650px,158vw,1050px)}
- .painting .caption{bottom:15%;display:block}
- .painting h1{font-size:11vw;text-align:left}
- .painting .caption p{margin-top:18px;font-size:14px}
- .painting .art{top:13%;width:166%}
- .painting::after{background:linear-gradient(var(--night) 13%,transparent 23%,transparent 50%,var(--night) 76%)}
- .painting header{top:1%}
-}
+
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-@media(min-aspect-ratio:13/10) and (max-width:850px){.painting{min-height:470px}.painting .caption{bottom:17vw}}
-@media(min-aspect-ratio:4/5) and (max-aspect-ratio:13/10){.painting .caption{bottom:16vw}.painting .caption p{margin-top:12px}}
-
+/* The painting, feet and foreground clouds share a width-based coordinate system. */
+.painting {
+  height: auto;
+  background: var(--night);
+  padding-bottom: 11%;
+}
+.painting .art {
+  position: relative;
+  width: 100%;
+  inset: auto;
+  transform: none;
+  transform-origin: center;
+}
+.art img { height: auto }
+.painting::after {
+  background: linear-gradient(var(--shade), transparent 14%),
+              radial-gradient(ellipse 45% 28% at 85% 63%, #08070685, transparent),
+              radial-gradient(ellipse 26% 15% at 10% 66%, #080706a8, transparent);
+}
+.painting header {top: 1.4%}
+.painting .caption {
+  max-width: none;
+  bottom: 27%;
+  display: flex;
+  align-items: end;
+}
+.painting .caption p {margin: 0}
+.painting h1 {font-size: 6.9vw}
+.painting output {position: fixed;bottom: 4%;pointer-events: none}
+.bank {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 28%;
+  pointer-events: none;
+}
+.bank img {
+  width: 106%;
+  max-width: none;
+  height: 100%;
+  margin-left: -3%;
+  filter: brightness(.88);
+}
+.council {
+  position: relative;
+  width: 100%;
+  background: var(--night);
+}
+.council img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  mask-image: linear-gradient(transparent,black 20%,black 80%,#000c 88%,transparent 100%);
+}
+.contact {
+  background: var(--night);
+  padding-top: clamp(28px,4vw,80px);
+}
+.contact-grid {margin-top: clamp(30px,4vw,72px)}
+@media (max-width: 850px) {
+  .painting {padding: 100px 0 0;display: flex;flex-direction: column}
+  .painting .art {width: 166%;transform-origin: left center}
+  .painting::after {background: linear-gradient(var(--night) 99px,transparent 150px)}
+  .painting header {top: 6px}
+  .painting nav {top: 94%;left: 4%;position:absolute;gap:24px}
+  .painting .bank {position: relative;height: 32vw;margin-top: -15vw}
+  .painting .caption {position: relative;order: 1;display:block;padding: 2vw 6% 5vw}
+  .painting h1 {text-align:left;font-size:11vw}
+  .painting .caption p {margin-top:20px;font-size:15px}
+  .painting .targets button {font-size:0}
+  .statement {padding-block: 48px}
+  .council {margin-top: 5vw}
+}
