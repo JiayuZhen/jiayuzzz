@@ -19,9 +19,7 @@ h2 em,.big span{font-family:Playfair,serif}
 
 .contact h2{font-size:clamp(60px,8vw,132px)}
 .contact-grid{align-items:center}
-.contact-links a,.pending{font-size:clamp(16px,1.5vw,22px)}
-.pending{color:var(--silver);display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #333}
-.pending small{font-size:12px}
+.contact-links a{font-size:clamp(16px,1.5vw,22px)}
 footer{padding-inline:var(--gutter-page);color:var(--silver)}
 dialog{padding:0;border:none;background:var(--night);color:inherit;width:min(1180px,94%);max-height:90svh;overscroll-behavior:contain}
 dialog::backdrop{background:#000c}

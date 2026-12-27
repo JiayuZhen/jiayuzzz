@@ -32,7 +32,6 @@ p{font-size:clamp(16px,1.32vw,22px);line-height:1.22}
 .targets button:nth-child(3),.targets button:nth-child(4){text-indent:150%}
 output{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:var(--color-paper);padding:var(--space-sm) var(--space-md);color:var(--color-accent);z-index:4;text-align:center;width:max-content;max-width:94%}
 output:empty{display:none}
-@media(min-aspect-ratio:19/10){.art{top:50%;transform:translate(-50%,-42%)}.targets button:nth-child(4){display:none}}
 @media(max-aspect-ratio:13/10){
 .art{width:min(171%,140svh);left:0;transform:translateX(-6%);top:8%}
 .painting:after{background:linear-gradient(var(--color-paper) 6%,var(--clear) 19%,var(--clear) 55%,var(--color-paper) 82%)}
@@ -52,7 +51,6 @@ header{top:2%}nav{position:absolute;top:90%;left:4%;gap:var(--space-lg)}.hello{p
 
 
 @media(max-aspect-ratio:4/5) and (min-aspect-ratio:3/5){.caption{bottom:4%;display:flex;align-items:end}h1{font-size:7vw}p{font-size:14px;max-width:34%}}
-@media(min-aspect-ratio:19/10){.art{top:0;transform:translateX(-50%)}}
 
 :root{--bulb:#fff;--flare:#fff7d8;--falloff:#fff1c6aa}
 .flash{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at var(--cx) var(--cy),var(--bulb) 0%,var(--flare) 23%,var(--falloff) 85%)}
@@ -69,3 +67,15 @@ header{top:2%}nav{position:absolute;top:90%;left:4%;gap:var(--space-lg)}.hello{p
 .targets button:first-child:before,.targets button:first-child:after{pointer-events:none}
 .targets button:first-child,.targets button:nth-child(3){touch-action:manipulation}
 .targets button:first-child[aria-pressed="true"]{text-indent:-290%}.targets button:first-child[aria-pressed="true"]:not(:focus-visible)::before,.targets button:first-child[aria-pressed="true"]:not(:focus-visible)::after{opacity:0}
+
+/* Size the hit area against the painting, including when it pans on phones. */
+.art { container-type: inline-size }
+.bagel-hit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16cqw;
+  height: 7.4cqw;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+}
