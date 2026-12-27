@@ -1,0 +1,71 @@
+/* Hallmark · shape: Living painting · genre: playful · theme: custom · job: visit · idea: "Find Jiayu in a pigeon painting" · vibe: "Baroque deadpan New York devotion"
+ * paper: oklch(20% 0.01 70) · accent: oklch(90% 0.1 80) · display: Libre Caslon Text · body: DM Sans · hero: mural · nav: centred · footer: signature · imagery: generated painting · signature: MacBook offering
+ * axes: umber/italic/gold · posture: poster · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: R, portrait reframes the bird */
+/* Hallmark · waive 38ii · both lines in the supplied design are italic · the all-italic title preserves the original oil painting poster. */
+/* Hallmark · waive 77 · caption is overlaid on the full-screen artwork · keep the MacBook and pigeon fully visible behind the caption */
+/* Hallmark · waive 79 · space contains the five interactive painting targets · keep the pigeon unobscured */
+@import url("./tokens.css");
+@import url("./base.css");
+@font-face{font-family:Caslon;src:url(caslon.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(dm.woff2);font-display:swap}
+.painting{height:max(100svh,480px);position:relative;overflow:clip;isolation:isolate}
+.art{position:absolute;width:max(100%,145svh);aspect-ratio:1586/992;left:50%;top:0;transform:translate(-50%);transform-origin:38% 36%}
+.art img{width:100%}
+.painting:after{content:"";position:absolute;inset:0;background:linear-gradient(var(--shade),var(--clear) 14%,var(--clear) 58%,var(--shade));pointer-events:none}
+.container{position:absolute;inset-inline:0;z-index:2;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 7px var(--shadow);pointer-events:none;padding-inline:4%}
+header{top:3%}strong{font-size:clamp(22px,2.1vw,34px);font-weight:900}
+nav{display:flex;gap:clamp(20px,3vw,56px)}
+a{pointer-events:auto;text-decoration:none;padding:var(--space-sm) 0;font-size:clamp(16px,1.35vw,21px)}
+a:hover{text-decoration:underline}
+.hello{border:1px solid;border-radius:50%;padding:var(--space-sm) 32px}
+.hello:hover{background:var(--color-ink);color:var(--color-paper);text-shadow:none;text-decoration:none}
+.caption{bottom:6%;align-items:end;flex-direction:row-reverse}
+h1{font-size:min(6.95vw,11svh,100px);font-weight:400;font-style:italic;letter-spacing:-.055em;text-align:right;line-height:1.02}
+p{font-size:clamp(16px,1.32vw,22px);line-height:1.22}
+.targets button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(48px,4.6vw,84px);height:clamp(44px,3vw,64px);cursor:crosshair;background:none;border:0;color:var(--color-ink);text-shadow:0 1px 4px var(--shadow);font-size:14px;padding:0;text-indent:-225%;white-space:nowrap}
+.targets button:before,.targets button:after{content:"";position:absolute;inset:0;border:1.5px solid;clip-path:polygon(0 0,25% 0,25% 6%,4% 6%,4% 94%,25% 94%,25% 100%,0 100%);transition:transform .22s}
+.targets button:after{transform:rotate(180deg)}
+.targets button:is(:hover,:focus-visible,.chosen){color:var(--color-accent)}
+.targets button:is(:hover,:focus-visible,.chosen):before{transform:scale(.8)}
+.targets button:is(:hover,:focus-visible,.chosen):after{transform:rotate(180deg) scale(.8)}
+.targets button:nth-child(3),.targets button:nth-child(4){text-indent:150%}
+output{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:var(--color-paper);padding:var(--space-sm) var(--space-md);color:var(--color-accent);z-index:4;text-align:center;width:max-content;max-width:94%}
+output:empty{display:none}
+@media(min-aspect-ratio:19/10){.art{top:50%;transform:translate(-50%,-42%)}.targets button:nth-child(4){display:none}}
+@media(max-aspect-ratio:13/10){
+.art{width:min(171%,140svh);left:0;transform:translateX(-6%);top:8%}
+.painting:after{background:linear-gradient(var(--color-paper) 6%,var(--clear) 19%,var(--clear) 55%,var(--color-paper) 82%)}
+.caption{display:block;bottom:8%}h1{font-size:9vw}p{margin-top:4vh}
+}
+@media(max-aspect-ratio:4/5){
+.art{width:min(186%,158svh);top:12%;transform:translateX(-7%)}.targets button{text-indent:0;font-size:0}.targets button:first-child{left:17%}
+header{top:2%}nav{position:absolute;top:90%;left:4%;gap:var(--space-lg)}.hello{padding:var(--space-xs) 20px}
+.caption{bottom:9%}h1{font-size:min(12vw,6svh);text-align:left}p{margin-top:3vh}
+.painting:after{background:linear-gradient(var(--color-paper) 12%,var(--clear) 23%,var(--clear) 46%,var(--color-paper) 68%)}
+}
+@media(prefers-reduced-motion:reduce){.targets button:before,.targets button:after{transition:none}}
+
+.targets button:disabled{color:var(--color-muted);background:var(--color-paper);cursor:not-allowed}
+.targets button:active,a:active{opacity:.75}
+@media(prefers-reduced-motion:no-preference) and (pointer:fine){.art{transition:translate .5s ease-out,scale .5s ease-out;scale:1.02}}
+
+
+@media(max-aspect-ratio:4/5) and (min-aspect-ratio:3/5){.caption{bottom:4%;display:flex;align-items:end}h1{font-size:7vw}p{font-size:14px;max-width:34%}}
+@media(min-aspect-ratio:19/10){.art{top:0;transform:translateX(-50%)}}
+
+:root{--bulb:#fff;--flare:#fff7d8;--falloff:#fff1c6aa}
+.flash{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at var(--cx) var(--cy),var(--bulb) 0%,var(--flare) 23%,var(--falloff) 85%)}
+/* Keep the god's face inside the left edge even in portrait viewports. */
+@media(max-aspect-ratio:145/100){
+ .art{left:0;transform:none;transform-origin:0 40%}
+ .targets button{font-size:0}
+}
+@media(max-aspect-ratio:4/5){
+ .art{width:min(166%,148svh)}
+ .targets button:first-child{left:var(--x)}
+}
+@media(max-aspect-ratio:145/100) and (pointer:fine){.art{translate:none!important}}
+.targets button:first-child:before,.targets button:first-child:after{pointer-events:none}
+.targets button:first-child,.targets button:nth-child(3){touch-action:manipulation}
+.targets button:first-child[aria-pressed="true"]{text-indent:-290%}.targets button:first-child[aria-pressed="true"]:not(:focus-visible)::before,.targets button:first-child[aria-pressed="true"]:not(:focus-visible)::after{opacity:0}
