@@ -95,29 +95,41 @@ function halo(){
   g.drawImage(display,374,37+5*Math.sin(t*1.25))
  }
 }
-function laptop(){
- const g=layer(108,192,270,212)
- g.canvas.width=810;g.canvas.height=636;g.setTransform(3,0,0,3,-324,-576)
- const button=buttons[0]
- // Blend the cloud plate into the existing sky, keeping fingers and robes intact.
- const sky=document.createElement('canvas')
- sky.width=270;sky.height=212
- const c=sky.getContext('2d')
- c.drawImage(document.querySelector('#clouds'),0,0,270,212)
- c.globalCompositeOperation='destination-in'
- c.filter='blur(10px)'
- c.fill(new Path2D('M42 32 L190 39 L236 196 L75 190Z'))
- c.filter='none'
- c.fill(new Path2D('M0 0 H270 V210 L203 174 L120 151 L0 159Z'))
- const logo=new Path2D('M0 -6 C-4 -9 -9 -7 -9 -1 C-9 4 -5 11 -2 9 Q0 8 3 9 Q6 10 9 3 Q3 0 8 -5 Q5 -9 0 -6 M0 -7 Q-1 -11 5 -12 Q5 -8 0 -7')
- function gradient(x,y,X,Y,colors){
-  const m=g.createLinearGradient(x,y,X,Y)
-  colors.forEach((color,i)=>m.addColorStop(i/(colors.length-1),color))
-  return m
+// The support plate stays fixed. Its soft edges meet the original painting
+// in the sky and fabric, away from the hands, the computer and the ports.
+function mountSupport(plate){
+ const background=layer(0,160,400,400)
+ const size=plate.naturalWidth
+ background.canvas.width=size
+ background.canvas.height=size
+ background.drawImage(plate,0,0)
+ background.globalCompositeOperation='destination-in'
+ for(const vertical of [false,true]){
+  const fade=background.createLinearGradient(0,0,vertical?0:size,vertical?size:0)
+  const stops=vertical?[.16,.244,.86,.99]:[.215,.31,.815,.94]
+  stops.forEach((pos,i)=>fade.addColorStop(pos,i===0||i===3?'transparent':'black'))
+  background.fillStyle=fade
+  background.fillRect(0,0,size,size)
  }
- function fill(path,color){g.fillStyle=color;g.fill(path)}
- function edge(path,color,width){g.strokeStyle=color;g.lineWidth=width;g.stroke(path)}
- let closed=false,q=0,was=0
+}
+
+function laptop(){
+ const plate=document.querySelector('#support')
+ if(!plate.naturalWidth)return ()=>{}
+ mountSupport(plate)
+ const g=layer(108,225,225,155)
+ g.canvas.width=900
+ g.canvas.height=620
+ g.setTransform(4,0,0,4,-432,-900)
+ const button=buttons[0]
+ const logo=new Path2D('M0 -6 C-4 -9 -9 -7 -9 -1 C-9 4 -5 11 -2 9 Q0 8 3 9 Q6 10 9 3 Q3 0 8 -5 Q5 -9 0 -6 M0 -7 Q-1 -11 5 -12 Q5 -8 0 -7')
+ const deck=new Path2D('M134 349.5 L267 348 L312 359 L206 366.5 Z')
+ function metal(x,y,endX,endY,colors){
+  const gradient=g.createLinearGradient(x,y,endX,endY)
+  colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color))
+  return gradient
+ }
+ let closed=false,progress=0,previous=-1
  button.setAttribute('aria-pressed','false')
  button.addEventListener('click',()=>{
   closed=!closed
@@ -126,71 +138,56 @@ function laptop(){
   if(paused)draw(1)
  })
  function draw(dt){
-  q=paused?Number(closed):clamp(q+(closed?1:-1)*dt/.95)
-  if(was===q)return
-  was=q
-  const k=ease(q),theta=k*Math.PI/2,co=Math.cos(theta),si=Math.sin(theta)
-  g.clearRect(108,192,270,212)
-  button.style.setProperty('--x',(249-30*k)/15.86+'%')
-  button.style.setProperty('--y',(319+36*k)/9.92+'%')
-  if(!q)return
-  g.save()
-  g.globalAlpha=ease(q/.12)
-  g.drawImage(sky,108,192)
-  const base=new Path2D('M134 347 L230 341 L308 365 Q308 370 303 371 L218 375 Q213 375 207 373 L138 353 Q134 352 134 347Z')
-  fill(base,gradient(135,345,299,365,['#b9afa2','#f3ede6','#69635d','#4d4846','#b4a899','#665d55']))
-  const deck=new Path2D('M134 347 L230 341 L308 365 L214 370Z')
-  fill(deck,'#a69e97')
-  fill(new Path2D('M157 348 L227 344 L282 361 L212 365Z'),'#2e2825')
-  for(let i=0;i<6;i++){
-   const x=160+i*9,y=348+i*2.8
-   edge(new Path2D('M'+x+' '+y+'l68 -4'),'#726c65',.55)
-  }
-  g.globalAlpha*=.3+.65*k
-  fill(deck,'#130f0e')
-  g.restore()
-  g.save()
-  g.translate(0,-4.2*si)
-  // Perspective hinge: both rear corners stay fixed while the leading
-  // edge swings down. The metal rim has its own projected depth.
-  const ax=214-26*co-80*si,ay=369-109*co-22*si
-  const bx=307-21*co-78*si,by=365-82*co-24*si
+  progress=paused?Number(closed):clamp(progress+(closed?1:-1)*dt/.98)
+  if(previous===progress)return
+  previous=progress
+  const fraction=ease(progress)
+  const angle=(1-fraction)*Math.PI*.54
+  const up=Math.sin(angle),reach=Math.cos(angle)
+  // The inner face rotates about the two rear corners of the keyboard.
+  const ax=206-74*reach-26*up,ay=366.5-16.4*reach-107*up
+  const bx=312-44*reach-31*up,by=359-11*reach-79*up
   const lid=new Path2D()
-  lid.moveTo(ax+5,ay+(by-ay)*.05)
-  lid.lineTo(bx-5,by-(by-ay)*.05)
-  lid.quadraticCurveTo(bx,by,bx+(307-bx)*.045,by+(365-by)*.045)
-  lid.lineTo(306,362)
-  lid.quadraticCurveTo(309,365,303,365.4)
-  lid.lineTo(219,369.5)
-  lid.quadraticCurveTo(214,370,211,367)
-  lid.lineTo(ax+(214-ax)*.06,ay+(369-ay)*.06)
-  lid.quadraticCurveTo(ax,ay,ax+5,ay+(by-ay)*.05)
-  const thickness=1.8+2.2*si
+  lid.moveTo(ax+5,ay+(by-ay)*.045)
+  lid.lineTo(bx-5,by-(by-ay)*.045)
+  lid.quadraticCurveTo(bx,by,bx+(312-bx)*.045,by+(359-by)*.045)
+  lid.lineTo(311.5,358)
+  lid.quadraticCurveTo(312,359,309,359.2)
+  lid.lineTo(210,366.4)
+  lid.quadraticCurveTo(206,366.5,204,365.5)
+  lid.lineTo(ax+(206-ax)*.05,ay+(366.5-ay)*.05)
+  lid.quadraticCurveTo(ax,ay,ax+5,ay+(by-ay)*.045)
+  g.clearRect(108,225,225,155)
   g.save()
-  g.translate(-2*co,thickness+.8)
-  fill(lid,'#211b19')
-  g.translate(0,-.95)
-  fill(lid,gradient(140,340,300,360,['#f6d8ac','#776958','#e4d5c4','#554a3f','#c2af96','#685c52']))
-  g.restore()
-  fill(lid,gradient(ax,ay,284,382,['#f3e3ca','#cabab0','#ac9f94','#73685e','#51483f']))
-  g.save();g.clip(lid)
-  const glint=145+114*k
-  fill(lid,gradient(glint-42,330,glint+42,302,['#fff4d600','#fff9e250','#fff4d600']))
-  g.translate((ax+bx+521)/4,(ay+by+734)/4)
-  g.transform(.93,(by-ay-4)/186,(521-ax-bx)/192,(734-ay-by)/192,0,0)
-  fill(logo,'#181616')
-  g.restore()
-  edge(lid,gradient(ax,ay,290,366,['#fff8de','#f7ead8','#8b7c6d']),.95)
-  g.restore()
-  if(k>.55){
-   g.save();g.globalAlpha=ease((k-.55)/.45)
-   edge(new Path2D('M137 348 L214 370 Q216 371 220 370 L304 366'),'#211c19',1.25)
-   edge(new Path2D('M139 350 L214 372 Q216 373 220 372 L303 368'),'#f2dabb',.85)
-   g.lineCap='round'
-   edge(new Path2D('M178 363 L184 365 M188 366 L194 368'),'#312823',1.8)
-   edge(new Path2D('M229 371 L292 368'),'#43372b',1.7)
-   g.restore()
+  g.fillStyle='rgba(28,18,11,'+(.09+.55*fraction**3)+')'
+  g.fill(deck)
+  g.fillStyle='#251f1c'
+  g.fill(lid)
+  const dx=1.65*up,dy=-2.7+1.1*up
+  g.fillStyle=metal(135,345,312,363,['#c3b7a7','#635a53','#e2d7c9','#504941'])
+  for(let i=1;i<=6;i++){
+   g.translate(dx/6,dy/6)
+   g.fill(lid)
   }
+  g.fillStyle=metal(ax,ay,284,382,['#e0d5c5','#c2b8af','#958f89','#746c66','#4c4641'])
+  g.fill(lid)
+  g.save()
+  g.clip(lid)
+  const glint=145+114*fraction
+  g.fillStyle=metal(glint-42,330,glint+42,302,['#fff4d600','#fff9e242','#fff4d600'])
+  g.fill(lid)
+  const cx=(ax+bx+518)/4,cy=(ay+by+725.5)/4
+  g.translate(cx,cy)
+  g.transform((bx-ax+106)/240,(by-ay-7.5)/240,(518-ax-bx)/220,(725.5-ay-by)/190,0,0)
+  g.fillStyle='#191715'
+  g.fill(logo)
+  g.restore()
+  g.strokeStyle=metal(ax,ay,290,366,['#fff8de','#cfc4b7','#635952'])
+  g.lineWidth=.8
+  g.stroke(lid)
+  g.restore()
+  button.style.setProperty('--x',cx/15.86+'%')
+  button.style.setProperty('--y',cy/9.92+'%')
  }
  return draw
 }
@@ -364,3 +361,4 @@ for (const panel of panels) {
  })
  if(location.hash==='#'+id) panel.showModal()
 }
+
